@@ -1,13 +1,13 @@
 ### Common information
 
-```cpp
+```c++
 // Firstly, we need to get GraphicsResourceFactory object
 GraphicsResourceFactory* graphicsResourceFactory = ...;
 ```
 
 ### Texture creation example 
 
-```cpp
+```c++
 Texture* colorTexture = resourceFactory->createTexture();
 
 colorTexture->setTarget(Texture::Target::_2D);
@@ -23,7 +23,7 @@ colorTexture->setData(Texture::PixelFormat::RGBA, Texture::PixelDataType::Unsign
 
 We will use the colorTexture object from previous example.
 
-```cpp
+```c++
 RenderTarget* renderTarget = resourceFactory->createRenderTarget();
 renderTarget->create();
 
