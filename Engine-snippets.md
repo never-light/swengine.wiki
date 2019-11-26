@@ -2,7 +2,8 @@
 
 ### Game object creation
 
-```GameObject* obj = gameWorld->createGameObject();
+```cpp
+GameObject* obj = gameWorld->createGameObject();
 
 ComponentHandle<Transform> transformHandle = obj->addComponent<TransformComponent>();
 transformHandle->getTransform()->move(0.0f, 0.3f, 0.0f);
@@ -16,7 +17,7 @@ meshHandle->setMaterialsInstances({ materialInstance1, materialInstance2 });
 
 ### Game system creation
 
-```
+```cpp
 class MeshRenderingSystem : public GameSystem {
 public:
     MeshRenderingSystem() { ... }
@@ -42,20 +43,20 @@ public:
 ## Resource management module overview
 
 ### Resource type declaration
-```
+```cpp
 resourceManager->declareResourceType<ShaderResource>();
 resourceManager->declareResourceType<MeshResource>();
 ```
 
 ### Resource declaration
-```
+```cpp
 resourceMgr->declareResource<ShaderResource>("simple_vertex_shader", ResourceSource{
     ResourceSourceFile{ "../resources/shaders/test.glsl" },
     ShaderResourceParameters(GL_VERTEX_SHADER)
 });
 ```
 
-```
+```cpp
 resourceMgr->declareResource<MeshResource>("simple_mesh", ResourceSource{
     ResourceSourceFile{ "test.mesh" },
     MeshResourceSourceParameters()
@@ -64,7 +65,7 @@ resourceMgr->declareResource<MeshResource>("simple_mesh", ResourceSource{
 
 ### Resource instancing
 
-```
+```cpp
 // Resource instance does not load mesh at the moment of instantiation
 shared_ptr<ResourceInstance> instance = resourceMgr->getResourceInstance("simple_vertex_shader");
 
@@ -76,7 +77,7 @@ ShaderResource resource = instance->getResource<ShaderResource>();
 
 ### Manual mesh creation
 
-```
+```cpp
 triangleGeometry = std::make_shared<Mesh>();
 
 triangleGeometry->setVertices({
